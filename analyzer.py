@@ -53,14 +53,3 @@ def analyze(job_text: str) -> JobPost:
         except (json.JSONDecodeError, ValidationError) as error:
             print(f"Attempt {attempt + 1} failed: {error}")
     raise RuntimeError("No valid answer after 2 tries")
-
-
-if __name__ == "__main__":
-    post = """
-    We are hiring a Junior AI Engineer at DataNest, Lahore.
-    You will build chatbots using Python and LangChain.
-    Requirements: 1+ years of Python, knowledge of SQL and Docker.
-    This is a hybrid role. Salary: PKR 150,000 - 200,000.
-    """
-    job = analyze(post)
-    print(job.model_dump_json(indent=2))
