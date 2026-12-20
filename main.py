@@ -2,6 +2,8 @@ import json
 from dotenv import load_dotenv
 from groq import Groq
 from pydantic import BaseModel, ValidationError
+from typing import Literal
+
 
 load_dotenv()      # reads GROQ_API_KEY from the .env file
 client = Groq()    # uses that key automatically
@@ -13,7 +15,7 @@ class JobPost(BaseModel):
     company: str | None              # None = not mentioned
     skills: list[str]
     min_years_experience: int | None
-    remote: bool | None
+    work_mode: Literal["onsite", "hybrid", "remote"] | None
     salary: str | None
 
 
